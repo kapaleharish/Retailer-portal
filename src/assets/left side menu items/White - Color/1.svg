@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="14px" viewBox="0 0 20 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Feeds</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Feeds" transform="translate(1.000000, 0.000000)" stroke="#FFFFFF">
+            <ellipse id="Oval" cx="9" cy="7" rx="1.8" ry="1.75"></ellipse>
+            <path d="M12.816,3.29 C13.829996,4.27473335 14.3997479,5.61097645 14.3997479,7.004375 C14.3997479,8.39777355 13.829996,9.73401665 12.816,10.71875 M5.184,10.71 C4.17000397,9.72526665 3.60025206,8.38902355 3.60025206,6.995625 C3.60025206,5.60222645 4.17000397,4.26598335 5.184,3.28125 M15.363,0.81375 C18.8764374,4.2306237 18.8764374,9.7693763 15.363,13.18625 M2.637,13.18625 C-0.876437445,9.7693763 -0.876437445,4.2306237 2.637,0.81375" id="Shape"></path>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="18px" height="17px" viewBox="0 0 18 17" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Asset Management</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Icon-Selected" transform="translate(-195.000000, -44.000000)" stroke="#5473E3">
+            <g id="Asset-Management" transform="translate(196.000000, 45.000000)">
+                <rect id="Rectangle" x="0" y="0" width="16" height="11.7894737" rx="2"></rect>
+                <line x1="4.8" y1="15.1578947" x2="11.2" y2="15.1578947" id="Path"></line>
+                <line x1="8" y1="11.7894737" x2="8" y2="15.1578947" id="Path"></line>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Beemer Selected</title>
+    <g id="Beemer-Selected" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="volume-2" transform="translate(2.000000, 5.000000)" stroke="#5473E3">
+            <polygon id="Path" points="8.82352941 0.068627451 3.92156863 3.84313725 0 3.84313725 0 9.50490196 3.92156863 9.50490196 8.82352941 13.2794118"></polygon>
+            <path d="M16.7352941,0.00257352941 C20.562568,3.68743732 20.562568,9.66060189 16.7352941,13.3454657 M13.2745098,3.33357843 C15.1881468,5.17601033 15.1881468,8.16259261 13.2745098,10.0050245" id="Shape"></path>
+        </g>
+    </g>
+</svg>

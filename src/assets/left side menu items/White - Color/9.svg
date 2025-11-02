@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="18px" viewBox="0 0 20 18" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Expense claims</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Expense-claims" transform="translate(1.000000, 1.000000)">
+            <rect id="Rectangle_1" stroke="#FFFFFF" stroke-linejoin="round" x="0" y="3.75" width="18" height="12.75" rx="2"></rect>
+            <path d="M14.9999836,3.74967346 L14.9999836,2.34327039 C14.9998021,1.64488183 14.7253882,0.982967896 14.2515092,0.537835187 C13.7776301,0.092702477 13.1536484,-0.0892810073 12.5495377,0.0414573748 L1.67767546,2.14871797 C0.703718414,2.35949619 -0.000671879698,3.32692186 -1.64096795e-05,4.45287499 L-1.64096795e-05,7.96682307" id="Path_1" stroke="#FFFFFF" stroke-linejoin="round"></path>
+            <path d="M14.25,12 C13.4215729,12 12.75,11.3284271 12.75,10.5 C12.75,9.67157288 13.4215729,9 14.25,9 C15.0784271,9 15.75,9.67157288 15.75,10.5 C15.75,11.3284271 15.0784271,12 14.25,12 Z" id="Path_2" fill="#FFFFFF" fill-rule="nonzero"></path>
+        </g>
+    </g>
+</svg>

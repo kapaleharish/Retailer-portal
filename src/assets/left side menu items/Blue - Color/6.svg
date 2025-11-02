@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="18px" height="20px" viewBox="0 0 18 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>leave</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Icon-Selected" transform="translate(-99.000000, -43.000000)" stroke="#5473E3">
+            <g id="leave" transform="translate(100.000000, 44.000000)">
+                <rect id="Rectangle" x="0" y="1.76470588" width="16" height="15.8823529" rx="1.66666667"></rect>
+                <line x1="11.5555556" y1="0" x2="11.5555556" y2="3.52941176" id="Path"></line>
+                <line x1="4.44444444" y1="0" x2="4.44444444" y2="3.52941176" id="Path"></line>
+                <line x1="0" y1="7.05882353" x2="16" y2="7.05882353" id="Path"></line>
+            </g>
+        </g>
+    </g>
+</svg>

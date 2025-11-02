@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="20px" height="20px" viewBox="0 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Reports</title>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Reports" transform="translate(1.000000, 1.000000)" stroke="#FFFFFF">
+            <path d="M17.289,12.501 C15.7138642,16.2259947 11.8474413,18.4428391 7.83699536,17.9203822 C3.8265494,17.3979252 0.657128483,14.2644932 0.0889083596,10.2602749 C-0.479311764,6.25605669 1.69323547,2.36457062 5.4,0.747" id="Path"></path>
+            <path d="M18,9 C18,6.61305159 17.0517884,4.32386638 15.363961,2.63603897 C13.6761336,0.948211563 11.3869484,0 9,0 L9,9 L18,9 Z" id="Path"></path>
+        </g>
+    </g>
+</svg>
