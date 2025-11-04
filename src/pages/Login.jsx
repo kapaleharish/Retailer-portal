@@ -18,7 +18,7 @@ const Login = () => {
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-
+  const [userRole, setUserRole]=useState("")
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -28,6 +28,7 @@ const Login = () => {
     // Clear error when user starts typing
     if (error) setError("");
   };
+ 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -47,6 +48,10 @@ const Login = () => {
         console.log(response.data)
         localStorage.setItem("accessToken", response.data.data.session.access_token);
         localStorage.setItem("user", JSON.stringify(response.data.data.user));
+        localStorage.setItem("userData", JSON.stringify(response.data.userData));
+        
+        // console.log(JSON.stringify(response.data.userData.role))
+        
         navigate("/dashboard");
       }
     } catch (err) {
@@ -142,7 +147,7 @@ const Login = () => {
                     'Sign in'
                   )}
             </button>
-            <p className="text-center text-sm text-gray-500">Don't have an account?<Link className="text-blue-500 hover:underline" to="/signup">Signup</Link></p>
+            <p className="text-center text-sm text-gray-500">Don't have an account?<Link className="text-blue-500 hover:underline" to="/signup ">Signup</Link></p>
           </form>
         </div>
         </div>

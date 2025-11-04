@@ -36,7 +36,7 @@ const VendorManagement = () => {
     try {
       setIsLoading(true)
       const response = await axios.get(
-        `${process.env.REACT_APP_API_URI}/api/pixel-get-product-colors`,
+        `${process.env.REACT_APP_API_URI}/api/get-all-vendors-data`,
         {
           headers: {
             'authorization': localStorage.getItem("accessToken"),
@@ -194,8 +194,8 @@ const VendorManagement = () => {
   }
 
   const filteredColors = vendors.filter(
-    (color) =>
-      color.product_color.toLowerCase().includes(searchTerm.toLowerCase())
+    (color) =>color
+      // color.product_color.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
 
@@ -210,7 +210,7 @@ const VendorManagement = () => {
             <p className="text-gray-500">Manage your vendors</p>
           </div>
           <button
-            onClick={() => setIsAddDialogOpen(true)}
+            onClick={() => window.location.href = '/add-vendors' }
             className="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -435,9 +435,13 @@ const VendorManagement = () => {
                         className="rounded border-gray-300 text-orange-500 focus:ring-orange-500"
                       />
                     </th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Vendor Name</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Name</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Company Name</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Email</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Phone no</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Category</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Created On</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Added By</th>
+                    {/* <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Added By</th> */}
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Actions</th>
                   </tr>
                 </thead>
@@ -452,9 +456,13 @@ const VendorManagement = () => {
                           className="rounded border-gray-300 text-orange-500 focus:ring-orange-500"
                         />
                       </td>
-                      <td className="py-4 px-4 text-sm text-gray-900">{vendor.product_color}</td>
+                      <td className="py-4 px-4 text-sm text-gray-900">{vendor.full_name}</td>
+                      <td className="py-4 px-4 text-sm text-gray-900">{vendor.company_name}</td>
+                      <td className="py-4 px-4 text-sm text-gray-900">{vendor.email}</td>
+                      <td className="py-4 px-4 text-sm text-gray-900">{vendor.phone_number}</td>
+                      <td className="py-4 px-4 text-sm text-gray-900">{vendor.category}</td>
                       <td className="py-4 px-4 text-sm text-gray-600">{formatDate(vendor.created_at)}</td>
-                      <td className="py-4 px-4 text-sm text-gray-600">{vendor.added_by}</td>
+                      {/* <td className="py-4 px-4 text-sm text-gray-600">{vendor.added_by}</td> */}
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-2">
                           <button className="p-1 text-gray-400 hover:text-blue-600 transition-colors">

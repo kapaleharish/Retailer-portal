@@ -7,7 +7,19 @@ import {
   useNavigate,
   Navigate,
 } from "react-router-dom";
+import RetailerDashboard from "./pages/RetailerDashboard"
+import AdminDashboard from "./pages/AdminDashboard"
+import AddManager from "./pages/AddManager"
+import AllRetailerRequirements from "./pages/AllRetailerRequirements"
+import AllRetailers from "./pages/AllRetailers"
+import AddRetailer from "./pages/AddRetailers"
+import AllAdminRequirements from "./pages/AllAdminRequirements"
 import Login from "./pages/Login";
+import EditProfile from "./pages/EditProfile"
+import AddRequirement from "./pages/AddRequirement"
+import AllManagers from "./pages/AllManagers";
+import AddVendor from "./pages/AddVendor"
+import Signup from "./pages/Signup";
 import DashboardClientComponent from "./pages/Dashboard";
 import SideNavBarClientComponent from "./components/SideNavbar";
 import TopNavbar from "./components/TopNavbar";
@@ -72,7 +84,19 @@ function AppContent() {
         <Routes>
      
           <Route path="/login" element={<Login />} />
-       
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/EditProfile" element={<EditProfile />} />
+          <Route path="/AddRequirement" element={<AddRequirement />} />
+          <Route path="/all-requirements" element={<AllAdminRequirements />} />
+          <Route path="/all-retailer-requirements" element={<AllRetailerRequirements />} />
+          <Route path="/retailer-dashboard" element={<RetailerDashboard />} />
+          <Route path="/admin-dashboard" element={<AdminDashboard />} />
+          <Route path="/all-retailers" element={<AllRetailers />} />
+          <Route path="/add-retailer" element={<AddRetailer />} />
+          <Route path="/AllManagers" element={<AllManagers />} />
+          <Route path="/add-manager" element={<AddManager />} />
+          <Route path="/all-vendors" element={<ProtectedRoute element={<VendorManagement />} />} />
+          <Route path="/add-vendors" element={<ProtectedRoute element={<AddVendor />} />} />
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/dashboard" element={<ProtectedRoute element={<DashboardClientComponent />} />} />
           <Route path="/product-category" element={<ProtectedRoute element={<CategoryManagement />} />} />
@@ -80,7 +104,7 @@ function AppContent() {
           <Route path="/user-profile" element={<ProtectedRoute element={<UserProfile />} />} />
           <Route path="/add-user" element={<ProtectedRoute element={<AddUser />} />} />
           <Route path="/all-users" element={<ProtectedRoute element={<UserManagement />} />} />
-          <Route path="/all-vendors" element={<ProtectedRoute element={<VendorManagement />} />} />
+          
           <Route path="/all-purchases" element={<ProtectedRoute element={<PurchaseManagement />} />} />
           <Route path="/product-color" element={<ProtectedRoute element={<ProductColorManagement />} />} />
           <Route path="/product-units" element={<ProtectedRoute element={<ProductUnitManagement />} />} />
