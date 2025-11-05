@@ -9,8 +9,11 @@ import {
 } from "react-router-dom";
 import RetailerDashboard from "./pages/RetailerDashboard"
 import AdminDashboard from "./pages/AdminDashboard"
+import ManagerDashboard from "./pages/ManagerDashboard"
 import AddManager from "./pages/AddManager"
 import AllRetailerRequirements from "./pages/AllRetailerRequirements"
+import AllManagerRequirements from "./pages/AllManagerRequirements"
+import AllManagerRetailers from "./pages/AllManagerRetailers"
 import AllRetailers from "./pages/AllRetailers"
 import AddRetailer from "./pages/AddRetailers"
 import AllAdminRequirements from "./pages/AllAdminRequirements"
@@ -80,8 +83,10 @@ function AppContent() {
           <TopNavbar />
         </>
       )}
-      <div className={`${showNav ? 'ml-64' : 'h-screen overflow-hidden'} p-6 bg-gray-50 transition-all duration-300 ease-in-out`}>
-        <Routes>
+<div
+  className={`${showNav ? (isCollapsed ? 'ml-16' : 'ml-64') : ''} 
+  p-6 bg-gray-50 transition-all duration-300 ease-in-out`}
+>        <Routes>
      
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
@@ -89,8 +94,11 @@ function AppContent() {
           <Route path="/AddRequirement" element={<AddRequirement />} />
           <Route path="/all-requirements" element={<AllAdminRequirements />} />
           <Route path="/all-retailer-requirements" element={<AllRetailerRequirements />} />
+          <Route path="/all-manager-requirements" element={<AllManagerRequirements />} />
+          <Route path="/all-manager-retailers" element={<AllManagerRetailers />} />
           <Route path="/retailer-dashboard" element={<RetailerDashboard />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
+          <Route path="/manager-dashboard" element={<ManagerDashboard />} />
           <Route path="/all-retailers" element={<AllRetailers />} />
           <Route path="/add-retailer" element={<AddRetailer />} />
           <Route path="/AllManagers" element={<AllManagers />} />

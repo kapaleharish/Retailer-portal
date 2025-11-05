@@ -19,6 +19,7 @@ import {
   ShoppingBag,
 } from "lucide-react"
 import { Link, useNavigate } from "react-router-dom"
+import axios from "axios"
 
 // Navigation data structure
 const navigationData = {
@@ -69,6 +70,12 @@ const navigationData = {
       url: "/retailer-dashboard",
       icon: LayoutDashboard,
       roles: ["retailer"]
+    },
+    {
+      title: "Dashboard",
+      url: "/manager-dashboard",
+      icon: LayoutDashboard,
+      roles: ["manager"]
     }
 
   ],
@@ -136,7 +143,7 @@ const navigationData = {
       title: "All Requirements",
       url: "/all-requirements",
       icon: BarChart3,
-      roles: ["admin","manager"]
+      roles: ["admin"]
     }
     // {
     //   title: "Purchase Report",
@@ -152,7 +159,7 @@ const navigationData = {
   managerequirements: [
     {
       title: "All Requirements",
-      url: "/sales-report",
+      url: "/all-manager-requirements",
       icon: BarChart3,
       roles: ["manager"]
     }
@@ -162,13 +169,19 @@ const navigationData = {
       title: "All Retailers",
       url: "/all-retailers",
       icon: User,
-      roles: ["admin", "manager"]
+      roles: ["admin"]
+    },
+    {
+      title: "All Retailers",
+      url: "/all-manager-retailers",
+      icon: User,
+      roles: ["manager"]
     },
     {
       title: "Add Retailers",
       url: "/add-retailer",
       icon: Plus,
-      roles: ["admin","manager"]
+      roles: ["admin"]
     }
   ],
   users: [
@@ -202,12 +215,34 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
   const userRole = parsedUser.role || "retailer";
   const [companyName, setCompanyName] = useState(parsedUser.companyName || "Welcome");
 
+  const [companyLogo, setCompanyLogo] = useState("");
+  useEffect(() => {
+    const fetchLogo = async () => {
+      try {
+        const token = localStorage.getItem("accessToken");
+        const res = await axios.get(
+          "https://logicx.premierlam.com/api/get-the-company-logo-display-left-side-for-all-user",
+          {
+            headers: { authorization: token },
+          }
+        );
+        setCompanyLogo(res.data?.data?.[0]?.company_logo || "");
+      } catch (err) {
+        console.error("Logo fetch failed:", err);
+      }
+    };
+    fetchLogo();
+   const handleAdminLogoUpdate=()=> fetchLogo();
+   window.addEventListener("AdminCompanyLogoUpdated",handleAdminLogoUpdate);
+  }, []);
+
+
   useEffect(() => {
     const updateCompanyName = () => {
       const updatedUser = JSON.parse(localStorage.getItem("userData")) || {};
       setCompanyName(updatedUser.company_name || localStorage.getItem("companyName") || "Welcome");
     };
-  
+
     window.addEventListener("companyNameUpdated", updateCompanyName);
     return () => window.removeEventListener("companyNameUpdated", updateCompanyName);
   }, []);
@@ -216,7 +251,7 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
 
   useEffect(() => {
     const accessToken = localStorage.getItem("accessToken")
-  
+
     if (!accessToken) {
       navigate("/login")
     }
@@ -245,13 +280,24 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
 
       {/* Logo/Header */}
       <div className={`flex items-center gap-2 px-4 py-4 border-b ${isCollapsed ? "justify-center" : ""}`}>
-        {/* <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-500 text-white flex-shrink-0">
-          <Package className="h-4 w-4" />
-        </div> */}
+        {companyLogo && (
+          <img
+            src={companyLogo}
+            alt="Company Logo"
+            className="h-10 w-10 object-cover bg-black"
+          />
+        )}
+        {!isCollapsed && (
+          <span className="font-semibold text-lg whitespace-nowrap overflow-hidden">
+            {companyName}
+          </span>
+        )}
+      </div>
+      {/* <div className={`flex items-center gap-2 px-4 py-4 border-b ${isCollapsed ? "justify-center" : ""}`}>
         {!isCollapsed && (
           <span className="font-semibold text-lg whitespace-nowrap overflow-hidden">{companyName}</span>
         )}
-      </div>
+      </div> */}
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto py-4">
@@ -380,7 +426,7 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
             )}
           </Link>
         ))}
-        
+
         {/* all retailers requirements */}
 
         {!isCollapsed && userRole === "admin" && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Retailers Requirements</div>}
@@ -402,71 +448,6 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
             )}
           </Link>
         ))}
-
-        {/* {!isCollapsed && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Purchases</div>}
-        {navigationData.purchases.map((item) => (
-          <Link
-            key={item.title}
-            to={item.url}
-            className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${
-              activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
-            } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
-            onClick={() => setActiveItem(item.url)}
-            title={isCollapsed ? item.title : ""}
-          >
-            <item.icon className="h-4 w-4 flex-shrink-0" />
-            {!isCollapsed && <span className="whitespace-nowrap">{item.title}</span>}
-            {isCollapsed && (
-              <div className="absolute left-full ml-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
-                {item.title}
-              </div>
-            )}
-          </Link>
-        ))}
-
-        
-        {!isCollapsed && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Reports</div>}
-        {navigationData.reports.map((item) => (
-          <Link
-            key={item.title}
-            to={item.url}
-            className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${
-              activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
-            } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
-            onClick={() => setActiveItem(item.url)}
-            title={isCollapsed ? item.title : ""}
-          >
-            <item.icon className="h-4 w-4 flex-shrink-0" />
-            {!isCollapsed && <span className="whitespace-nowrap">{item.title}</span>}
-            {isCollapsed && (
-              <div className="absolute left-full ml-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
-                {item.title}
-              </div>
-            )}
-          </Link>
-        ))}
-
-       
-        {!isCollapsed && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Users</div>}
-        {navigationData.users.map((item) => (
-          <Link
-            key={item.title}
-            to={item.url}
-            className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${
-              activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
-            } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
-            onClick={() => setActiveItem(item.url)}
-            title={isCollapsed ? item.title : ""}
-          >
-            <item.icon className="h-4 w-4 flex-shrink-0" />
-            {!isCollapsed && <span className="whitespace-nowrap">{item.title}</span>}
-            {isCollapsed && (
-              <div className="absolute left-full ml-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
-                {item.title}
-              </div>
-            )}
-          </Link>
-        ))} */}
 
 
         {!isCollapsed && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Settings</div>}

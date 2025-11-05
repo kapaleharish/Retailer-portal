@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 // import { useRouter } from "react-router-dom"
 import { Search, Bell, Settings, LogOut, Edit } from "lucide-react"
+import axios from "axios";
 
 function TopNavbar() {
   const dropdownRef = useRef(null);
   const [searchQuery, setSearchQuery] = useState("")
   const [showUserMenu, setShowUserMenu] = useState(false)
   const navigate = useNavigate()
+  const [retailerLogo, setRetailerLogo] = useState("");
+
   // const userName = JSON.parse(localStorage.getItem("userData"))?.full_name || "full name";
   // const userRole = JSON.parse(localStorage.getItem("userData"))?.role || "retailer";
   const [userName, setUserName] = useState(
@@ -36,7 +39,7 @@ function TopNavbar() {
   const handleLogout = () => {
     localStorage.removeItem("accessToken")
     localStorage.removeItem("userData")
-   
+
     navigate("/login")
   }
   const handleEditProfile = () => {
@@ -52,6 +55,30 @@ function TopNavbar() {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    const fetchRetailerLogo = async () => {
+      if (userRole !== "retailer") return; // only for retailer
+      try {
+        const token = localStorage.getItem("accessToken");
+        const res = await axios.get(
+          "https://logicx.premierlam.com/api/get-the-retailer-company-logo-right-side",
+          { headers: { authorization: token } }
+        );
+        setRetailerLogo(res.data?.data?.[0]?.company_logo || "");
+      } catch (err) {
+        console.error("Error fetching retailer logo:", err);
+      }
+    };
+    fetchRetailerLogo();
+
+     // 🟢 Re-fetch when logo updates
+  const handleLogoUpdate = () => fetchRetailerLogo();
+  window.addEventListener("retailerLogoUpdated", handleLogoUpdate);
+
+  return () => window.removeEventListener("retailerLogoUpdated", handleLogoUpdate);
+  }, [userRole]);
+
   return (
     <div className="bg-white border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +87,6 @@ function TopNavbar() {
           <div className="flex items-center">
 
           </div>
-
           {/* Right Side: Search, Actions */}
           <div className="flex items-center gap-4">
             {/* Search Bar */}
@@ -84,8 +110,8 @@ function TopNavbar() {
               }
               {/* Add Sales Button */}
               {userRole == "admin" && <Link
-                to="/add-sale"
-                className="hidden sm:flex items-center px-3 py-1 rounded bg-red-500 text-white hover:bg-red-600 text-sm font-medium"
+                to="/add-manager"
+                className="hidden sm:flex items-center px-3 py-1 rounded bg-purple-500 text-white hover:bg-purple-600 text-sm font-medium"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -96,10 +122,10 @@ function TopNavbar() {
               {/* Notifications */}
 
               {/* add vendor button  */}
-              {userRole == "admin" &&
+              {(userRole == "admin" || userRole == "manager") &&
                 <Link
-                  to="/add-product"
-                  className="hidden sm:flex items-center px-3 py-1 rounded bg-green-500 text-white hover:bg-green-600 text-sm font-medium"
+                  to="/add-vendors"
+                  className="hidden sm:flex items-center px-3 py-1 rounded bg-emerald-500 text-white hover:bg-emerald-600 text-sm font-medium"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -107,19 +133,37 @@ function TopNavbar() {
                   Add Vendor
                 </Link>
               }
+              {/* add retailer button  */}
+              {(userRole == "admin") &&
+                <Link
+                  to="/add-retailer"
+                  className="hidden sm:flex items-center px-3 py-1 rounded bg-rose-500 text-white hover:bg-rose-600 text-sm font-medium"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  Add Retailer
+                </Link>
+              }
 
               {/* Profile Dropdown */}
-              <div className="relative" ref={dropdownRef}>
+              <div className="relative ml-6" ref={dropdownRef}>
+               
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center space-x-2 text-gray-700 hover:text-gray-900 focus:outline-none"
+                  className="flex items-center  text-gray-700 hover:text-gray-900 focus:outline-none"
                 >
-                  <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
-                    <span className="text-sm font-medium text-gray-600">
-                      {localStorage.getItem("userEmail")?.charAt(0).toUpperCase()}
-                    </span>
-                  </div>
-                  <span className="text-sm font-medium">{localStorage.getItem("userEmail")}</span>
+                  {/* <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center"> */}
+                    {userRole === "retailer" && retailerLogo && (
+                  <img
+                    src={retailerLogo}
+                    alt="Retailer Logo"
+                    className="h-12 w-auto object-cover"
+                  />
+                )}
+                    
+                  {/* </div> */}
+                  
                   <svg
                     className={`w-4 h-4 transition-transform ${showUserMenu ? "rotate-180" : ""}`}
                     fill="none"

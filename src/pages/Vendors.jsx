@@ -465,7 +465,7 @@ const VendorManagement = () => {
                       {/* <td className="py-4 px-4 text-sm text-gray-600">{vendor.added_by}</td> */}
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-2">
-                          <button className="p-1 text-gray-400 hover:text-blue-600 transition-colors">
+                          <button disabled className="p-1 text-gray-400 hover:text-blue-600 transition-colors">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path
                                 strokeLinecap="round"
@@ -481,7 +481,7 @@ const VendorManagement = () => {
                               />
                             </svg>
                           </button>
-                          <button onClick={() => {
+                          <button disabled onClick={() => {
                             setIsEditDialogOpen(true); setEditVendor(prev => ({
                               ...prev,
                               name: vendor.product_color,
@@ -497,7 +497,7 @@ const VendorManagement = () => {
                               />
                             </svg>
                           </button>
-                          <button onClick={() => handleDeleteClick(vendor)} className="p-1 text-gray-400 hover:text-red-600 transition-colors">
+                          <button disabled onClick={() => handleDeleteClick(vendor)} className="p-1 text-gray-400 hover:text-red-600 transition-colors">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path
                                 strokeLinecap="round"

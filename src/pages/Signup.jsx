@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
@@ -17,6 +17,7 @@ const Signup = () => {
     email: "",
     phoneNumber: "",
     category: "",
+    otherCategory: "",
     password: "",
     confirmPassword: "",
   });
@@ -26,6 +27,20 @@ const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [passwordMatchError, setPasswordMatchError] = useState(false);
+  const [bgImage, setBgImage] = useState("");
+    useEffect(() => {
+      const fetchImage = async () => {
+        try {
+          const res = await axios.get("https://logicx.premierlam.com/api/get-the-main-screen-image");
+          if (res.data?.data?.length > 0) {
+            setBgImage(res.data.data[0].main_screen_image);
+          }
+        } catch (error) {
+          console.error("Error fetching main screen image:", error);
+        }
+      };
+      fetchImage();
+    }, []);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -33,7 +48,6 @@ const Signup = () => {
       [name]: value,
     }));
     if (error) setError("");
-    // 🟩 Check password match when confirmPassword changes
     if (name === "confirmPassword" || name === "password") {
       setPasswordMatchError(
         name === "confirmPassword"
@@ -49,6 +63,11 @@ const Signup = () => {
       setIsLoading(true);
       setError(null);
 
+      const categoryToSend =
+        formData.category === "Others"
+          ? formData.otherCategory
+          : formData.category;
+
       const response = await axios.post(
         `${process.env.REACT_APP_API_URI}/auth/SignUp`,
         {
@@ -56,7 +75,7 @@ const Signup = () => {
           company_name: formData.companyName,
           email: formData.email,
           phone_number: formData.phoneNumber,
-          category: formData.category,
+          category: categoryToSend,
           password: formData.password,
           confirm_password: formData.confirmPassword,
         }
@@ -80,7 +99,6 @@ const Signup = () => {
     <>
       <ToastContainer />
       <div className="container w-full mx-auto max-w-[96rem] h-full">
-        {/* ✅ Left section now 60% width */}
         <div className="flex flex-col sm:flex-row w-full h-full items-center justify-between">
           <div className="w-full h-screen sm:w-[65%] p-7 flex items-start justify-center overflow-y-auto">
             <div className="p-6 w-full max-w-2xl shadow-md rounded-md text-lg">
@@ -98,7 +116,6 @@ const Signup = () => {
                   </div>
                 )}
 
-                {/* ✅ Two input fields per row */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label>Full Name</label>
@@ -152,14 +169,14 @@ const Signup = () => {
                     />
                   </div>
 
-                  {/* ✅ Dropdown added here */}
+                  {/* ✅ Dropdown with "Others" added */}
                   <div className="md:col-span-1">
                     <label>Category</label>
                     <select
                       name="category"
                       value={formData.category}
                       onChange={handleChange}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 hover:border-orange-400 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 appearance-none sm:text-sm shadow-sm"
                       disabled={isLoading}
                     >
                       <option value="">Select your product category</option>
@@ -176,8 +193,25 @@ const Signup = () => {
                       <option>Contemporary / Modern Jewellery</option>
                       <option>Bridal Jewellery</option>
                       <option>Customised / Handmade Jewellery</option>
+                      <option value="Others">Others</option>
                     </select>
                   </div>
+
+                  {/* ✅ Conditionally show input when "Others" selected */}
+                  {formData.category === "Others" && (
+                    <div className="md:col-span-1">
+                      <label>Specify Category</label>
+                      <input
+                        type="text"
+                        name="otherCategory"
+                        placeholder="Specify your category"
+                        value={formData.otherCategory}
+                        onChange={handleChange}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                        disabled={isLoading}
+                      />
+                    </div>
+                  )}
 
                   <div>
                     <label>Password</label>
@@ -221,24 +255,32 @@ const Signup = () => {
                         {showConfirmPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
                       </button>
                     </div>
-                    {/* // 🟩 added */}
-                    {passwordMatchError &&
+                    {passwordMatchError && (
                       <p className="text-red-500 text-sm mt-1">Passwords do not match</p>
-                    }
+                    )}
                   </div>
-                
-                <Link
-                  className="flex py-2 justify-end pt-10 text-sm text-blue-500 text-end w-full"
-                  to="/forgot-password"
-                >
-                  Forgot Password?
-                </Link>
-                </div>
 
+                  {/* <Link
+                    className="flex py-2 justify-end pt-10 text-sm text-blue-500 text-end w-full"
+                    to="/forgot-password"
+                  >
+                    Forgot Password?
+                  </Link> */}
+                </div>
+                <div className="flex justify-end -mt-2 mb-2">
+                  <Link
+                    to="/forgot-password"
+                    className="text-sm text-blue-500 hover:text-blue-700 transition-colors"
+                  >
+                    Forgot Password?
+                  </Link>
+                </div>
                 <button
                   type="submit"
                   disabled={isLoading || passwordMatchError}
-                  className={`group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white ${isLoading ? "bg-orange-400 cursor-not-allowed" : "bg-orange-500 hover:bg-orange-600"
+                  className={`group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white ${isLoading
+                      ? "bg-orange-400 cursor-not-allowed"
+                      : "bg-orange-500 hover:bg-orange-600"
                     } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors`}
                 >
                   {isLoading ? "Creating account..." : "Sign Up"}
@@ -254,11 +296,17 @@ const Signup = () => {
             </div>
           </div>
 
-          {/* ✅ Right Section - now 40% width */}
-          <div className="relative hidden md:flex items-center justify-center h-full w-[40%]">
-            <div className="h-full w-full rounded-lg overflow-hidden flex items-center justify-center">
+          <div className="relative hidden md:flex items-center justify-center aspect-[4/3] w-[40%]">
+            {/* <div className="h-full w-full rounded-lg overflow-hidden flex items-center justify-center">
               <img src={loginImage} alt="Login Illustration" className="h-full w-full object-cover" />
-            </div>
+            </div> */}
+             <div className="h-full w-full rounded-lg overflow-hidden flex items-center justify-center">
+                          <img
+                            src={bgImage }
+                            alt="Login Illustration"
+                            className="h-full w-full object-cover "
+                          />
+                        </div>
           </div>
         </div>
       </div>
@@ -267,3 +315,6 @@ const Signup = () => {
 };
 
 export default Signup;
+
+
+

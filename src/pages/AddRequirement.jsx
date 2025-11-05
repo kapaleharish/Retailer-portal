@@ -28,7 +28,7 @@ const AddRequirement = () => {
       setIsSubmitting(true);
       setError(null);
       setSuccess(false);
-
+      const token = localStorage.getItem("accessToken")
       const formData = new FormData();
       formData.append("v_requirements", requirement);
       const userData = JSON.parse(localStorage.getItem("user"));
@@ -37,12 +37,12 @@ const AddRequirement = () => {
       if (image) formData.append("image", image);
 
       const response = await axios.post(
-        `${process.env.REACT_APP_API_URI}/api/retailer-requirement`,
+        "https://logicx.premierlam.com/api/retailer-requirement",
         formData,
         {
           headers: {
-            'authorization': localStorage.getItem("accessToken"),
-           
+            authorization: token, // ✅ no Bearer
+           "Content-Type": "multipart/form-data",
           },
         }
       );
