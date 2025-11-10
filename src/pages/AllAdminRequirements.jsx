@@ -13,33 +13,91 @@ const AllAdminRequirements = () => {
     fetchRequirements()
   }, [])
 
+  // const fetchRequirements = async () => {
+  //   try {
+  //     setIsLoading(true)
+  //     const response = await axios.get(
+  //       "https://logicx.premierlam.com/api/get-all-retailer-requirement-for-admin",
+  //       {
+  //         headers: {
+  //            'authorization': localStorage.getItem("accessToken"),
+  //           'Content-Type': 'application/json'
+  //         }
+  //       }
+  //     )
+  //     if (response.data && response.data.data) {
+  //       setRequirements(response.data.data)
+  //     }
+  //   } catch (err) {
+  //     console.error("Error fetching requirements:", err)
+  //     setError("Failed to fetch requirements")
+  //   } finally {
+  //     setIsLoading(false)
+  //   }
+  // }
+
   const fetchRequirements = async () => {
-    try {
-      setIsLoading(true)
-      const response = await axios.get(
-        "https://logicx.premierlam.com/api/get-all-retailer-requirement-for-admin",
-        {
-          headers: {
-             'authorization': localStorage.getItem("accessToken"),
-            'Content-Type': 'application/json'
-          }
-        }
-      )
-      if (response.data && response.data.data) {
-        setRequirements(response.data.data)
+  try {
+    setIsLoading(true);
+    const response = await axios.get(
+      "https://logicx.premierlam.com/api/get-all-retailer-requirement-for-admin",
+      {
+        headers: {
+          authorization: localStorage.getItem("accessToken"),
+          "Content-Type": "application/json",
+        },
       }
-    } catch (err) {
-      console.error("Error fetching requirements:", err)
-      setError("Failed to fetch requirements")
-    } finally {
-      setIsLoading(false)
+    );
+
+    if (response.data && response.data.data) {
+      const requirementsWithNames = await Promise.all(
+        response.data.data.map(async (req) => {
+          try {
+            const nameRes = await axios.post(
+              "https://logicx.premierlam.com/api/get-the-managers-name-and-retailer-name",
+              {
+                manager_id: req.manager_id,
+                retailer_id: req.retailer_id,
+              },
+              {
+                headers: {
+                  authorization: localStorage.getItem("accessToken"),
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+            return {
+              ...req,
+              manager_name: nameRes.data.manager_name  || "Manager to be assigned",
+              retailer_name: nameRes.data.retailer_name,
+            };
+          } catch {
+            return { ...req, manager_name: "-", retailer_name: "-" };
+          }
+        })
+      );
+
+      setRequirements(requirementsWithNames);
     }
+  } catch (err) {
+    console.error("Error fetching requirements:", err);
+    setError("Failed to fetch requirements");
+  } finally {
+    setIsLoading(false);
   }
+};
+
 
   const filteredData = requirements.filter((item) =>
     item.v_requirements?.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
+  const [selectedImage, setSelectedImage] = useState(null) // ✅ New state
+  const [showModal, setShowModal] = useState(false)
+   const handleImageClick = (imgUrl) => {
+    setSelectedImage(imgUrl)
+    setShowModal(true)
+  }
   return (
     <div className="min-h-screen bg-gray-50 p-2">
       <div className="max-w-7xl mx-auto">
@@ -92,8 +150,8 @@ const AllAdminRequirements = () => {
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Image</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Requirement</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Created At</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Retailer ID</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Manager ID</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Submitted by</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Assigned Manager</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -103,6 +161,7 @@ const AllAdminRequirements = () => {
                         <img
                           src={req.images}
                           alt="Requirement"
+                           onClick={()=>handleImageClick(req.images)}
                           className="w-16 h-16 object-cover rounded-md border"
                         />
                       </td>
@@ -110,8 +169,8 @@ const AllAdminRequirements = () => {
                       <td className="py-3 px-4 text-sm text-gray-900">
                         {new Date(req.created_at).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-900">{req.retailer_id}</td>
-                      <td className="py-3 px-4 text-sm text-gray-900">{req.manager_id}</td>
+                      <td className="py-3 px-4 text-sm text-gray-900">{req.retailer_name}</td>
+                      <td className="py-3 px-4 text-sm text-gray-900">{req.manager_name}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -120,6 +179,18 @@ const AllAdminRequirements = () => {
           </div>
         </div>
       </div>
+      {showModal && (
+        <div
+          onClick={() => setShowModal(false)}
+          className="fixed inset-0 bg-black bg-opacity-75 flex justify-center items-center z-50"
+        >
+          <img
+            src={selectedImage}
+            alt="Enlarged"
+            className="max-w-3xl max-h-[90vh] rounded-lg shadow-lg"
+          />
+        </div>
+      )}
     </div>
   )
 }

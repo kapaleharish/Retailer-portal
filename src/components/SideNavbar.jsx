@@ -17,6 +17,8 @@ import {
   LayoutDashboard,
   Tag,
   ShoppingBag,
+  CalendarPlus,
+   CalendarDays,
 } from "lucide-react"
 import { Link, useNavigate } from "react-router-dom"
 import axios from "axios"
@@ -199,10 +201,35 @@ const navigationData = {
       icon: LogOut,
     },
   ],
+  meetings: [
+    {
+      title: "Schedule Meetings",
+      type: 'btn',
+      url: "/schedule-meeting",
+      icon: CalendarPlus,
+      roles: ["admin","manager"],
+    },
+    {
+      title: "All Meetings",
+      type: 'btn',
+      url: "/all-admin-meetings",
+      icon: CalendarDays,
+         roles: ["admin"],
+      
+    },
+     {
+      title: "All Meetings",
+      type: 'btn',
+      url: "/all-manager-meetings",
+      icon: CalendarDays,
+         roles: ["manager"],
+    },
+  ],
 }
 
 const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
-  const [activeItem, setActiveItem] = useState("/dashboard")
+  
+  
   const navigate = useNavigate()
   // const [userRole,setUserRole]=useState("admin")
 
@@ -213,6 +240,8 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
   const storedUser = localStorage.getItem("userData");
   const parsedUser = storedUser ? JSON.parse(storedUser) : {};
   const userRole = parsedUser.role || "retailer";
+  const [activeItem, setActiveItem] = useState(userRole=="admin"?"/admin-dashboard":userRole=="manager"?"/manager-dashboard":"/retailer-dashboard")
+  
   const [companyName, setCompanyName] = useState(parsedUser.companyName || "Welcome");
 
   const [companyLogo, setCompanyLogo] = useState("");
@@ -449,27 +478,49 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
           </Link>
         ))}
 
+        {!isCollapsed && (userRole === "admin" || userRole === "manager") && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Meetings</div>}
+        {filterByRole(navigationData.meetings).map((item) => (
+          <Link
+            key={item.title}
+            to={item.url}
+            className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
+              } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
+            onClick={() => setActiveItem(item.url)}
+            title={isCollapsed ? item.title : ""}
+          >
+            <item.icon className="h-4 w-4 flex-shrink-0" />
+            {!isCollapsed && <span className="whitespace-nowrap">{item.title}</span>}
+            {isCollapsed && (
+              <div className="absolute left-full ml-2 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-50">
+                {item.title}
+              </div>
+            )}
+          </Link>
+        ))}
+
 
         {!isCollapsed && <div className="mt-4 mb-2 px-4 text-xs font-bold text-gray-500">Settings</div>}
         {navigationData.settings.map((item) => (
-          item.type === 'btn' ? (
-            <button
-              key={item.title}
-              onClick={handleLogout}
-              className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
-                } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
-              title={isCollapsed ? item.title : ""}
-            >
-              <item.icon className="h-4 w-4 flex-shrink-0" />
-              {!isCollapsed && <span className="whitespace-nowrap">{item.title}</span>}
-            </button>
-          ) : (
+          // item.type === 'btn' ? (
+          //   <button
+          //     key={item.title}
+          //     onClick={handleLogout}
+          //     className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
+          //       } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
+          //     title={isCollapsed ? item.title : ""}
+          //   >
+          //     <item.icon className="h-4 w-4 flex-shrink-0" />
+          //     {!isCollapsed && <span className="whitespace-nowrap">{item.title}</span>}
+          //   </button>
+          // ) : (
             <Link
               key={item.title}
               to={item.url}
               className={`flex items-center gap-2 py-2 hover:bg-orange-100 transition-colors text-sm group relative ${activeItem === item.url ? "bg-orange-50 text-orange-600 font-semibold" : "text-gray-700"
                 } ${isCollapsed ? "px-4 justify-center" : "px-6"}`}
-              onClick={() => setActiveItem(item.url)}
+              onClick={() =>{
+                handleLogout()
+                setActiveItem(item.url)}}
               title={isCollapsed ? item.title : ""}
             >
               <item.icon className="h-4 w-4 flex-shrink-0" />
@@ -480,7 +531,7 @@ const SideNavbar = ({ isCollapsed, setIsCollapsed }) => {
                 </div>
               )}
             </Link>
-          )
+          // )
         ))}
       </nav>
     </aside>

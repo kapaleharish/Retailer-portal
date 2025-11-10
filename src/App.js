@@ -23,6 +23,9 @@ import AddRequirement from "./pages/AddRequirement"
 import AllManagers from "./pages/AllManagers";
 import AddVendor from "./pages/AddVendor"
 import Signup from "./pages/Signup";
+import ScheduleMeeting from "./pages/ScheduleMeeting"
+import AllAdminMeetings from "./pages/AllAdminMeetings"
+import AllManagerMeetings from "./pages/AllManagerMeetings"
 import DashboardClientComponent from "./pages/Dashboard";
 import SideNavBarClientComponent from "./components/SideNavbar";
 import TopNavbar from "./components/TopNavbar";
@@ -89,23 +92,26 @@ function AppContent() {
 >        <Routes>
      
           <Route path="/login" element={<Login />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/EditProfile" element={<EditProfile />} />
-          <Route path="/AddRequirement" element={<AddRequirement />} />
-          <Route path="/all-requirements" element={<AllAdminRequirements />} />
-          <Route path="/all-retailer-requirements" element={<AllRetailerRequirements />} />
-          <Route path="/all-manager-requirements" element={<AllManagerRequirements />} />
-          <Route path="/all-manager-retailers" element={<AllManagerRetailers />} />
-          <Route path="/retailer-dashboard" element={<RetailerDashboard />} />
-          <Route path="/admin-dashboard" element={<AdminDashboard />} />
-          <Route path="/manager-dashboard" element={<ManagerDashboard />} />
-          <Route path="/all-retailers" element={<AllRetailers />} />
-          <Route path="/add-retailer" element={<AddRetailer />} />
-          <Route path="/AllManagers" element={<AllManagers />} />
-          <Route path="/add-manager" element={<AddManager />} />
+          <Route path="/EditProfile" element={<ProtectedRoute element={<EditProfile />} />} /> 
+          <Route path="/AddRequirement" element={<ProtectedRoute element={<AddRequirement />} />} /> 
+          <Route path="/all-requirements" element={<ProtectedRoute element={<AllAdminRequirements />} />} />
+          <Route path="/all-retailer-requirements" element={<ProtectedRoute element={<AllRetailerRequirements />} />} />
+          <Route path="/all-manager-requirements" element={<ProtectedRoute element={<AllManagerRequirements />} />} />
+          <Route path="/all-manager-retailers" element={<ProtectedRoute element={<AllManagerRetailers />} />} /> 
+          <Route path="/retailer-dashboard" element={<ProtectedRoute element={<RetailerDashboard />} />} />
+          <Route path="/admin-dashboard" element={<ProtectedRoute element={<AdminDashboard />} />} />
+          <Route path="/manager-dashboard" element={<ProtectedRoute element={<ManagerDashboard />} />} />
+          <Route path="/all-retailers" element={<ProtectedRoute element={<AllRetailers />} />} /> 
+          <Route path="/add-retailer" element={<ProtectedRoute element={<AddRetailer />} />} /> 
+          <Route path="/AllManagers" element={<ProtectedRoute element={<AllManagers />} />} /> 
+          <Route path="/add-manager" element={<ProtectedRoute element={<AddManager />} />} /> 
           <Route path="/all-vendors" element={<ProtectedRoute element={<VendorManagement />} />} />
           <Route path="/add-vendors" element={<ProtectedRoute element={<AddVendor />} />} />
-          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route path="/schedule-meeting" element={<ProtectedRoute element={<ScheduleMeeting />} />} />
+          <Route path="/all-admin-meetings" element={<ProtectedRoute element={<AllAdminMeetings />} />} />
+           <Route path="/all-manager-meetings" element={<ProtectedRoute element={<AllManagerMeetings />} />} />
           <Route path="/dashboard" element={<ProtectedRoute element={<DashboardClientComponent />} />} />
           <Route path="/product-category" element={<ProtectedRoute element={<CategoryManagement />} />} />
           <Route path="/add-product" element={<ProtectedRoute element={<CreateProduct />} />} />

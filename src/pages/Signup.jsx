@@ -21,7 +21,7 @@ const Signup = () => {
     password: "",
     confirmPassword: "",
   });
-
+   const [imageLoaded, setImageLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -267,14 +267,14 @@ const Signup = () => {
                     Forgot Password?
                   </Link> */}
                 </div>
-                <div className="flex justify-end -mt-2 mb-2">
+                {/* <div className="flex justify-end -mt-2 mb-2">
                   <Link
                     to="/forgot-password"
                     className="text-sm text-blue-500 hover:text-blue-700 transition-colors"
                   >
                     Forgot Password?
                   </Link>
-                </div>
+                </div> */}
                 <button
                   type="submit"
                   disabled={isLoading || passwordMatchError}
@@ -297,14 +297,20 @@ const Signup = () => {
           </div>
 
           <div className="relative hidden md:flex items-center justify-center aspect-[4/3] w-[40%]">
-            {/* <div className="h-full w-full rounded-lg overflow-hidden flex items-center justify-center">
-              <img src={loginImage} alt="Login Illustration" className="h-full w-full object-cover" />
-            </div> */}
+             {!imageLoaded && (
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                <svg className="animate-spin h-10 w-10 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+              </div>
+            )}
              <div className="h-full w-full rounded-lg overflow-hidden flex items-center justify-center">
                           <img
                             src={bgImage }
                             alt="Login Illustration"
                             className="h-full w-full object-cover "
+                             onLoad={() => setImageLoaded(true)}
                           />
                         </div>
           </div>

@@ -51,7 +51,7 @@ const RetailerLogoUpload = () => {
   return (
     <div className="mt-10 border-t pt-6">
       <h2 className="text-lg font-semibold text-gray-800 mb-4">
-        Retailer: Update Company Logo
+        Upload Your Company Logo
       </h2>
       <form onSubmit={handleUpload} className="space-y-4">
         <div>

@@ -29,7 +29,39 @@ const ManagerDashboard = () => {
         const sorted = [...response.data.data].sort(
           (a, b) => new Date(b.created_at) - new Date(a.created_at)
         )
-        setRequirements(sorted.slice(0, 5)) // ✅ Show only latest 5
+          const updatedData = await Promise.all(
+        sorted.slice(0, 5).map(async (req) => {
+          try {
+            const nameRes = await axios.post(
+              "https://logicx.premierlam.com/api/get-the-managers-name-and-retailer-name",
+              {
+                manager_id: req.manager_id,
+                retailer_id: req.retailer_id,
+              },
+              {
+                headers: {
+                  authorization: localStorage.getItem("accessToken"),
+                  "Content-Type": "application/json",
+                },
+              }
+            );
+
+            return {
+              ...req,
+              manager_name: nameRes.data.manager_name || "Manager to be assigned",
+              retailer_name: nameRes.data.retailer_name || "-",
+            };
+          } catch (error) {
+            console.error("Error fetching names:", error);
+            return {
+              ...req,
+              manager_name: "Manager to be assigned",
+              retailer_name: "-",
+            };
+          }
+        })
+      );
+        setRequirements(updatedData) // ✅ Show only latest 5
       }
     } catch (err) {
       console.error("Error fetching manager requirements:", err)
@@ -38,7 +70,12 @@ const ManagerDashboard = () => {
       setIsLoading(false)
     }
   }
-
+const [selectedImage, setSelectedImage] = useState(null) // ✅ New state
+  const [showModal, setShowModal] = useState(false)
+   const handleImageClick = (imgUrl) => {
+    setSelectedImage(imgUrl)
+    setShowModal(true)
+  }
   return (
     <div className="min-h-screen bg-gray-50 p-2">
       <div className="max-w-7xl mx-auto">
@@ -66,8 +103,8 @@ const ManagerDashboard = () => {
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Image</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Requirement</th>
                     <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Created At</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Retailer ID</th>
-                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Manager ID</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Submitted by</th>
+                    <th className="text-left py-3 px-4 text-sm font-medium text-gray-600">Assigned Manager</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -77,6 +114,7 @@ const ManagerDashboard = () => {
                         <img
                           src={req.images}
                           alt="Requirement"
+                           onClick={()=>handleImageClick(req.images)}
                           className="w-16 h-16 object-cover rounded-md border"
                         />
                       </td>
@@ -84,8 +122,8 @@ const ManagerDashboard = () => {
                       <td className="py-3 px-4 text-sm text-gray-900">
                         {new Date(req.created_at).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4 text-sm text-gray-900">{req.retailer_id}</td>
-                      <td className="py-3 px-4 text-sm text-gray-900">{req.manager_id}</td>
+                      <td className="py-3 px-4 text-sm text-gray-900">{req.retailer_name}</td>
+                      <td className="py-3 px-4 text-sm text-gray-900">{req.manager_name}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -94,6 +132,18 @@ const ManagerDashboard = () => {
           </div>
         </div>
       </div>
+       {showModal && (
+        <div
+          onClick={() => setShowModal(false)}
+          className="fixed inset-0 bg-black bg-opacity-75 flex justify-center items-center z-50"
+        >
+          <img
+            src={selectedImage}
+            alt="Enlarged"
+            className="max-w-3xl max-h-[90vh] rounded-lg shadow-lg"
+          />
+        </div>
+      )}
     </div>
   )
 }

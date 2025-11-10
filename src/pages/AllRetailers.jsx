@@ -202,10 +202,10 @@ const AllRetailers = () => {
                       <td className="py-4 px-4 text-sm">{r["Manager Name"] || "-"}</td>
 
                       {/* 🟠 Assign Manager Button */}
-                      <td className="py-4 px-4">
+                      <td className="py-4 px-4 w-40" >
                         <button
                           onClick={() => handleAssignClick(r)}
-                          className="px-3 py-1 bg-orange-500 hover:bg-orange-600 text-white text-sm rounded-lg"
+                          className="px-1 py-1 bg-orange-500 hover:bg-orange-600 text-white text-sm rounded-lg w-36"
                         >
                           Assign Manager
                         </button>
